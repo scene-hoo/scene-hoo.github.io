@@ -85,7 +85,9 @@ button{font:inherit;color:inherit}
 .copy.out > *{opacity:0;transform:translateY(18px)}
 .copy > *:nth-child(2){transition-delay:.05s}.copy > *:nth-child(3){transition-delay:.1s}.copy > *:nth-child(4){transition-delay:.15s}.copy > *:nth-child(5){transition-delay:.2s}
 .eyebrow{color:var(--tungsten);display:flex;gap:12px;flex-wrap:wrap}
-.copy h2{font-family:var(--f-kr-display);font-weight:400;font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.05;margin:0;text-wrap:balance}
+.copy h2{font-family:var(--f-kr-display);font-weight:400;font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.05;margin:0;text-wrap:balance;word-break:keep-all}
+/* a title's chosen lines ("|" in the data) stay whole; Korean words never split mid-word */
+.copy h2 .tl{display:inline-block}
 .hl{display:flex;flex-wrap:wrap;gap:8px}
 .hl span{background:rgba(240,181,74,.16);color:var(--tungsten);padding:4px 11px;border-radius:4px;font-weight:700;font-size:.88rem}
 .desc{margin:0;display:grid;gap:10px;max-height:28vh;overflow-y:auto;padding-right:8px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
@@ -276,13 +278,13 @@ const P = [
   {cat:'브랜디드', title:'올레tv 클라우드 DVD 명장면 컴필레이션', role:'대본 · 연출 · 편집',
    hl:['전년 대비 판매량 2배 이상'], imgs:[15,17,18,16], link:'https://www.youtube.com/watch?v=1-Q0FuCUVk4',
    desc:[['목적','olleh tv 클라우드 DVD 2주년 기념 컴필레이션'],['기획 의도','영화를 평생 소장하는 프로모션이라는 점에서, 영화 〈시네마 천국〉 토토의 일생을 유년·청년·노년으로 나눠 ‘연령별로 추억하는 영화를 소장할 수 있다’는 메시지를 전하고자 함']]},
-  {cat:'브랜디드', title:'미식대학 브랜드 캠페인 ‘동상이몽’ 편', role:'기획 · 연출 · 편집',
+  {cat:'브랜디드', title:'미식대학 브랜드 캠페인|‘동상이몽’ 편', role:'기획 · 연출 · 편집',
    hl:['신규 식품 PGM 오프닝'], imgs:['hd-misik-smile','hd-misik-05','hd-misik-02','hd-misik-03'], link:'https://www.youtube.com/watch?v=xOL04VcCoow',
    desc:[['목적','CJ온스타일 식품 PGM 〈미식대학〉 론칭 홍보영상'],['핵심 메시지','사랑보다 강렬한 유혹, 맛과 가격의 ‘미식대학’'],['타깃','트렌디한 감성과 유머 코드를 즐기는 3040 세대'],['기획 의도','애절한 로맨스 무드로 초기 몰입을 유도하고, 남자의 애틋한 시선과 달리 여자의 시선은 뒤편의 미식대학 포스터를 향하는 반전 유머를 설계함. 시선의 엇갈림으로 클리셰를 비틀어 브랜드 메시지를 위트 있게 각인시킴']]},
   {cat:'브랜디드', title:'2023 컴온쇼핑패스', year:'2023', role:'대본 · 연출 · 편집',
    hl:['방송 1시간 전체 매진'], imgs:['hd-comon-07','hd-comon-04','hd-comon-08'], link:'https://www.youtube.com/shorts/1jY5XglcOn4',
    desc:[['목적','CJ온스타일이 매년 진행하는 컴온쇼핑패스 홍보영상'],['출연','노수진(쇼호스트), 권기완(쇼호스트)'],['기획 의도','5,000원으로 최대 31,000원의 혜택을 받는 방송 프로모션을, 직장인의 애환을 담은 짧은 드라마로 엮어 공감대를 형성함']]},
-  {cat:'브랜디드', title:'2018 한국퀴어영화제 공식 트레일러', year:'2018', role:'연출 · 편집',
+  {cat:'브랜디드', title:'2018 한국퀴어영화제|공식 트레일러', year:'2018', role:'연출 · 편집',
    hl:['“오래 기다렸어?”'], imgs:['hd-queer-face1','hd-queer-face2','hd-queer-12'], link:'https://youtu.be/WMidtbHCCVI',
    desc:[['출연','방효린, 심태은'],['기획 의도','진심으로 좋아하는 누군가를 만나러 가는 길과, 진심으로 보고 싶은 영화제를 기다리는 마음이 다르지 않다고 생각해 만든 트레일러']]},
 
@@ -360,15 +362,15 @@ function workHTML(s) {
   <div class="content">
     <div class="copy out">
       <div class="eyebrow mono"><span>${esc(s.cat)}${s.year ? ' · ' + esc(s.year) : ''}</span><span style="color:var(--dim)">${esc(s.role)}</span></div>
-      <h2>${esc(s.title)}</h2>
+      <h2>${s.title.split('|').map(t => `<span class="tl">${esc(t)}</span>`).join(' ')}</h2>
       <div class="hl">${s.hl.map(h => `<span>${esc(h)}</span>`).join('')}</div>
       <dl class="desc scrollable">${s.desc.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
       <div class="actions">${s.link
         ? `<button class="playbtn" type="button" data-play>${playSvg} 영상 재생</button>`
-        : `<span class="novideo">공개 영상이 없는 프로젝트</span>`}</div>
+        : ''}</div>
     </div>
     <button class="hit" type="button" ${s.link ? 'data-play aria-label="영상 재생"' : 'disabled aria-hidden="true" tabindex="-1"'}><span class="ring">${playSvg}</span></button>
-    <ol class="index">${siblings.map(p => `<li><button type="button" data-go="${S.indexOf(S.find(x => x.title === p.title))}" ${p === P.find(x => x.title === s.title) ? 'aria-current="true"' : ''}>${esc(p.title)}</button></li>`).join('')}</ol>
+    <ol class="index">${siblings.map(p => `<li><button type="button" data-go="${S.indexOf(S.find(x => x.title === p.title))}" ${p === P.find(x => x.title === s.title) ? 'aria-current="true"' : ''}>${esc(p.title.replace('|', ' '))}</button></li>`).join('')}</ol>
   </div>`;
 }
 function introHTML() {
@@ -526,9 +528,9 @@ function openPlayer(s) {
   if (list) q.set('list', list);
   const frame = $('frame');
   frame.className = 'frame' + (vert ? ' vert' : '');
-  frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?${q}" title="${esc(s.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?${q}" title="${esc(s.title.replace('|', ' '))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
   frame.dataset.link = s.link;
-  $('p-title').textContent = s.title;
+  $('p-title').textContent = s.title.replace('|', ' ');
   lastFocus = document.activeElement;
   const pl = $('player'); pl.hidden = false;
   requestAnimationFrame(() => pl.classList.add('show'));
