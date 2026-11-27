@@ -37,7 +37,9 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--tungsten);outline-offset:3px}
 .mono{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
 
-.app{position:relative;height:100%;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+/* pinned to the viewport: a phone's touch scroll can never move the page itself or resize it under the browser toolbar */
+.app{position:fixed;inset:0;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr);touch-action:none}
+.scrollable,.desc{touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 
 /* contact bar */
 .cbar{position:relative;z-index:6;display:flex;justify-content:flex-end;gap:6px 22px;flex-wrap:wrap;padding:7px var(--gr) 7px var(--gl);background:rgba(5,6,8,.85);border-bottom:1px solid var(--line);font-size:.82rem}
@@ -55,16 +57,16 @@ button{font:inherit;color:inherit}
 .top{position:relative;z-index:5;display:flex;align-items:center;gap:24px;padding:16px var(--gr) 14px var(--gl);background:linear-gradient(180deg,rgba(13,15,19,.92),rgba(13,15,19,0))}
 .logo{flex:none;background:none;border:0;padding:0;cursor:pointer;font-family:var(--f-kr-display);font-size:1.3rem;letter-spacing:.02em;display:flex;align-items:baseline;gap:8px}
 .logo small{font-family:var(--f-en-display);font-weight:800;font-size:.95rem;letter-spacing:.14em;color:var(--tungsten);order:-1}
-.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto;min-width:0}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto;min-width:0;touch-action:pan-x;overscroll-behavior-x:contain;transform:translateZ(0)}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;background:transparent;border:0;padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--tungsten);font-weight:700;font-size:.94rem;position:relative;transition:color .25s,background .25s}
-.tab:hover{background:rgba(240,181,74,.14)}
+.tab{flex:none;background:transparent;border:0;padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--tungsten);font-weight:700;font-size:.94rem;position:relative;transition:color .25s,background .25s;-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.tab:hover{background:rgba(240,181,74,.14)}}
 .tab[aria-selected="true"]{color:var(--ink);background:var(--tungsten);font-weight:700}
 .tab sup{font-family:var(--f-mono);font-size:.62rem;margin-left:3px;opacity:.7}
 
 /* stage */
 .stage{position:absolute;inset:0;z-index:0;overflow:hidden;background:#050607}
-.layer{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+.layer{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;will-change:opacity;contain:strict}
 .layer.on{opacity:1}
 .layer .bg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(36px) brightness(.45) saturate(1.1)}
 .layer .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 7s cubic-bezier(.2,.6,.2,1)}
@@ -182,6 +184,9 @@ button{font:inherit;color:inherit}
   .desc div{grid-template-columns:minmax(0,1fr);gap:0}
   .hint{top:auto;bottom:28px;transform:none}
   .hint button{display:none}
+  /* phones: a lighter blur and no slow zoom keep scrolling smooth over the photo */
+  .layer .bg{filter:blur(16px) brightness(.45)}
+  .layer .fg,.layer.on .fg{transform:none;transition:none}
   .stats{gap:10px}
   .cbar{justify-content:flex-start;font-size:.76rem}
   .jobs li{grid-template-columns:minmax(0,1fr)}
@@ -369,7 +374,6 @@ function introHTML() {
   return `
   <div class="introwrap scrollable">
     <div class="lead"><div class="copy out">
-      <div class="eyebrow mono"><span>Portfolio 2026</span><span style="color:var(--dim)">기획 · 연출 · 편집</span></div>
       <h1><em>CREATOR</em>신후승</h1>
       <ul class="roles"><li>압도적 기획력</li><li>AI 활용 탁월</li><li>라이브커머스 연출</li><li>브랜디드 콘텐츠</li><li>단편영화 연출</li></ul>
       <div class="stats">
@@ -377,7 +381,6 @@ function introHTML() {
         <div><b>13.6<small>억</small></b><span>Z플립5 Z-CON 1시간 판매</span></div>
         <div><b>150<small>만뷰</small></b><span>맥도날드 패러디 업로드 2일 만의 성과</span></div>
       </div>
-      <span class="scrollcue mono">아래로 내리면 경력 · 수상 · 작업이 이어짐</span>
     </div></div>
     <div class="profile out">
       <div class="mcontact">
@@ -414,7 +417,6 @@ function introHTML() {
           <li><span class="y">2015</span><span><b>페리카나 주최 UCC 공모전 페리카나상</b></span></li>
         </ul>
       </div>
-      <span class="scrollcue mono">계속 내리면 작업 시작</span>
     </div>
   </div>`;
 }
@@ -425,13 +427,17 @@ function go(i) {
   cur = i;
   const s = S[i];
   main.innerHTML = s.type === 'intro' ? introHTML() : workHTML(s);
-  main.querySelectorAll('.scrollable').forEach(el => el.addEventListener('scroll', () => { lastInner = performance.now(); }, {passive:true}));
+  main.querySelectorAll('.scrollable, .desc').forEach(el => el.addEventListener('scroll', () => { lastInner = performance.now(); }, {passive:true}));
   requestAnimationFrame(() => requestAnimationFrame(() => main.querySelectorAll('.out').forEach(el => el.classList.remove('out'))));
   cycleStills(s.imgs);
   tabsEl.querySelectorAll('.tab').forEach(t => {
     const on = t.dataset.cat === s.cat;
-    t.setAttribute('aria-selected', on);
-    if (on) t.scrollIntoView({block:'nearest', inline:'nearest'});
+    if (t.getAttribute('aria-selected') !== String(on)) t.setAttribute('aria-selected', on);
+    // scroll only the tab strip sideways (scrollIntoView would also nudge the page and make the header jump)
+    if (on) {
+      const l = t.offsetLeft, r = l + t.offsetWidth, vl = tabsEl.scrollLeft, vr = vl + tabsEl.clientWidth;
+      if (l < vl || r > vr) tabsEl.scrollTo({left: l - (tabsEl.clientWidth - t.offsetWidth) / 2, behavior: 'smooth'});
+    }
   });
   const pad = n => String(n).padStart(2, '0');
   $('count').innerHTML = `${pad(i + 1)}<small> / ${pad(S.length)}</small>`;
@@ -473,12 +479,26 @@ addEventListener('wheel', e => {
   if (Math.abs(acc) >= 25) { go(cur + Math.sign(acc)); lastGo = now; inGesture = true; acc = 0; }
 }, {passive:false});
 // touch swipe
-let ty = null;
-addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, {passive:true});
+// A swipe turns the page only when it started where nothing else could scroll that way:
+// a swipe that scrolled the profile, or ended in its momentum, stays inside it.
+let ty = null, tx = 0, tEl = null, tTop = 0, tCanDown = false, tCanUp = false;
+addEventListener('touchstart', e => {
+  ty = e.touches[0].clientY; tx = e.touches[0].clientX;
+  tEl = e.target.closest && e.target.closest('.scrollable, .desc');
+  tTop = tEl ? tEl.scrollTop : 0;
+  tCanDown = !!tEl && tTop + tEl.clientHeight < tEl.scrollHeight - 2;
+  tCanUp = !!tEl && tTop > 0;
+  if (e.target.closest && e.target.closest('.tabs')) ty = null;   // sideways strip, not a page swipe
+}, {passive:true});
 addEventListener('touchend', e => {
   if (ty === null || !$('player').hidden) return;
-  const dy = ty - e.changedTouches[0].clientY; ty = null;
-  if (Math.abs(dy) < 50 || innerScrolls(e.target, dy)) return;
+  const p = e.changedTouches[0], dy = ty - p.clientY, dx = tx - p.clientX; ty = null;
+  if (Math.abs(dy) < 60 || Math.abs(dx) > Math.abs(dy)) return;
+  if ((dy > 0 && tCanDown) || (dy < 0 && tCanUp)) return;
+  if (tEl && tEl.scrollTop !== tTop) return;
+  const now = performance.now();
+  if (now - lastInner < 350 || now - lastGo < 550) return;
+  lastGo = now;
   go(cur + Math.sign(dy));
 }, {passive:true});
 // keys
