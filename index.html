@@ -46,6 +46,10 @@ button{font:inherit;color:inherit}
 .cbar .v{user-select:all;overflow-wrap:anywhere}
 .cbar button{background:none;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:.72rem;color:var(--dim);cursor:pointer}
 .cbar button:hover{color:var(--tungsten);border-color:var(--tungsten)}
+.cbar .dl{display:flex;gap:8px;margin-right:auto;flex-wrap:wrap}
+.cbar .dl a{display:inline-flex;align-items:center;gap:6px;padding:2px 11px;border-radius:999px;background:var(--tungsten);color:#16120a;font-weight:700;font-size:.74rem;text-decoration:none}
+.cbar .dl a:hover{filter:brightness(1.12)}
+.cbar .dl a::before{content:"↓"}
 
 /* top bar */
 .top{position:relative;z-index:5;display:flex;align-items:center;gap:24px;padding:16px var(--gr) 14px var(--gl);background:linear-gradient(180deg,rgba(13,15,19,.92),rgba(13,15,19,0))}
@@ -196,6 +200,10 @@ button{font:inherit;color:inherit}
   </div>
 
   <div class="cbar">
+    <div class="dl">
+      <a href="files/shin-hooseung-resume.pdf" download="신후승_이력서.pdf">이력서 PDF</a>
+      <a href="files/shin-hooseung-portfolio.pptx" download="신후승_포트폴리오.pptx">포트폴리오 PPT</a>
+    </div>
     <div class="ci"><span class="lab mono">Mail</span><span class="v" id="v-mail">scene.hoo@gmail.com</span><button type="button" data-copy="v-mail">복사</button></div>
     <div class="ci"><span class="lab mono">Phone</span><span class="v" id="v-tel">010-6824-6324</span><button type="button" data-copy="v-tel">복사</button></div>
   </div>
