@@ -98,7 +98,8 @@ button{font:inherit;color:inherit}
 .playbtn{display:inline-flex;align-items:center;gap:10px;background:var(--tungsten);color:var(--ink);border:0;font-weight:700;padding:12px 22px;border-radius:999px;cursor:pointer;transition:transform .2s}
 .playbtn:hover{transform:translateY(-2px)}
 .playbtn svg{width:12px;height:12px;fill:currentColor}
-.novideo{color:var(--dim);font-size:.9rem}
+/* my role on the project: one quiet line, same look on every slide */
+.copy .role{font-size:.82rem;font-weight:500;letter-spacing:.06em;color:var(--dim)}
 
 /* big play target on the image */
 .hit{align-self:stretch;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;min-width:0}
@@ -249,10 +250,10 @@ button{font:inherit;color:inherit}
 
 <script>
 const P = [
-  {cat:'AI', title:'CJ 숏폼 공모전 출품작', year:'2026', role:'AI 숏폼',
+  {cat:'AI', title:'CJ 숏폼 공모전 출품작', year:'2026', role:'기획 · 연출 · 제작',
    hl:['CJ 전 계열사 공모전 본선 진출','심사 중'], imgs:['hd-cj-chopper2','hd-cj-06','hd-cj-05','hd-cj-12'], link:'https://youtu.be/pY4wfLQsUYs',
    desc:[['개요','본선 진출 확정 후 심사 진행 중']]},
-  {cat:'AI', title:'존박 맥도날드 패러디', role:'AI 숏폼',
+  {cat:'AI', title:'존박 맥도날드 패러디', role:'기획 · 연출 · 제작',
    hl:['업로드 2일 만에 150만 뷰'], imgs:[44,45], link:'https://youtu.be/kFA1laRe10M',
    desc:[['성과','영상 업로드 2일 만에 150만 뷰 기록']]},
   {cat:'AI', title:'LG 메가 페스타', role:'기획 · 연출 · 제작',
@@ -261,7 +262,7 @@ const P = [
   {cat:'AI', title:'계절가전 레인져스', role:'기획 · 연출 · 제작',
    hl:['CJ온스타일 선풍기 묶음 프로모션'], imgs:[1], link:'https://youtube.com/shorts/p_VkffOq6kI',
    desc:[['목적','CJ온스타일 선풍기 묶음 홍보영상']]},
-  {cat:'AI', title:'만신', year:'2026', role:'기획 · 연출 · 제작 (개인 AI 단편영화)',
+  {cat:'AI', title:'만신', year:'2026', role:'기획 · 연출 · 제작',
    hl:['제주AI국제필름페스티벌 입상','대한민국 AI 콘텐츠 페스티벌 수상 선정'], imgs:['hd-sh-10','hd-mx-04','hd-mx-07','hd-sh-03'], link:'https://youtu.be/moSsRu4P0Ug',
    desc:[['수상','2026 제주AI국제필름페스티벌 일반세션 입상 (101개국 참여, 1,185편 접수, 23편 선정)'],['수상','초록뱀미디어 주최 2026 대한민국 AI 콘텐츠 페스티벌 미드폼 부문 수상 선정. 저작권 양도 조건에 따라 수상 포기']]},
 
@@ -288,10 +289,10 @@ const P = [
    hl:['“오래 기다렸어?”'], imgs:['hd-queer-face1','hd-queer-face2','hd-queer-12'], link:'https://youtu.be/WMidtbHCCVI',
    desc:[['출연','방효린, 심태은'],['기획 의도','진심으로 좋아하는 누군가를 만나러 가는 길과, 진심으로 보고 싶은 영화제를 기다리는 마음이 다르지 않다고 생각해 만든 트레일러']]},
 
-  {cat:'영화·드라마', title:'완벽한 허니문', year:'2026', role:'시나리오 · 연출 · 편집 (단편영화)',
+  {cat:'영화·드라마', title:'완벽한 허니문', year:'2026', role:'시나리오 · 연출 · 편집',
    hl:['충주영화제 장려상','조치원필름로맨스 공식초청'], imgs:['hd-honey-g','hd-honey-03','hd-honey-08','hd-honey-11'], link:'https://youtu.be/-qcmLlN_On4',
    desc:[['로그라인','신혼여행을 가기 위해 낯선 모텔에 들른 커플. 아내의 와이파이가 자동으로 연결된 것을 보고 둘은 파국으로 치닫는다.'],['기획 의도','“완벽한 사랑은 없다. 완벽한 사랑을 꿈꾸는 인간만 있을 뿐이다.” 결혼이라는 문턱을 넘은 두 사람이 작은 의심의 씨앗 하나로 하루 만에 균열을 겪는 과정을 블랙코미디로 풀어낸 작품']]},
-  {cat:'영화·드라마', title:'탐정왕 콜록홈즈', year:'2018', role:'기획 · 연출 · 편집 (어린이 웹드라마)',
+  {cat:'영화·드라마', title:'탐정왕 콜록홈즈', year:'2018', role:'기획 · 연출 · 편집',
    hl:['투니버스 · 재능TV 방영','서울웹페스트 5개 부문 노미네이트'], imgs:['hd-colock-lupin','hd-colock-02','hd-colock-05'], link:'https://www.youtube.com/watch?v=jrmoZVwFnuI&list=PLC0S_r_ctjf-VgeQSrClj0aFcpEvNDoZh',
    desc:[['로그라인','다이노 아일랜드에 사는 탐정왕 콜록홈즈. 다이노코어 화석 6개를 모으면 소원을 이룰 수 있다는 말을 듣고, 피자 100판을 먹기 위해 여행을 떠난다.'],['기획 의도','보유한 애니메이션 IP를 2차 창작해 타깃 연령 폭을 넓히고 유튜브 채널 유입을 늘리는 것이 목적'],['유통','투니버스, 재능TV 방영. 티빙 등 OTT 서비스 중']]},
 
@@ -361,7 +362,7 @@ function workHTML(s) {
   return `
   <div class="content">
     <div class="copy out">
-      <div class="eyebrow mono"><span>${esc(s.cat)}${s.year ? ' · ' + esc(s.year) : ''}</span><span style="color:var(--dim)">${esc(s.role)}</span></div>
+      <div class="role">${esc(s.role)}</div>
       <h2>${s.title.split('|').map(t => `<span class="tl">${esc(t)}</span>`).join(' ')}</h2>
       <div class="hl">${s.hl.map(h => `<span>${esc(h)}</span>`).join('')}</div>
       <dl class="desc scrollable">${s.desc.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
