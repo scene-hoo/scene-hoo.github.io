@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="CREATOR 신후승 — AI 영상, 라이브커머스, 브랜디드 콘텐츠, 단편영화 연출 포트폴리오">
+<meta property="og:title" content="CREATOR 신후승 포트폴리오">
+<meta property="og:description" content="AI 영상 · 라이브커머스 · 브랜디드 콘텐츠 · 단편영화 연출">
+<meta property="og:image" content="img/hd-sh-10.jpg">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>신후승 연출 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: 스크롤 없는 한 화면 무대. 상단 카테고리 탭, 휠 한 번에 작업 하나씩 전환(이미지 크로스페이드), 이미지 클릭 시 페이지 안에서 영상 재생. 촬영장 텅스텐 조명 톤의 단일 다크 테마. */
+:root{
+  --ink:#0d0f13;
+  --panel:#16191f;
+  --line:#2a2f38;
+  --paper:#ece6da;
+  --dim:#a39d90;
+  --tungsten:#f0b54a;
+  --f-kr-display:"Black Han Sans","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-en-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --gl:max(20px,env(safe-area-inset-left,0px));
+  --gr:max(20px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{height:100%;box-sizing:border-box}
+body{height:100%;margin:0;background:var(--ink);color:var(--paper);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow:hidden;overscroll-behavior:none}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--tungsten);outline-offset:3px}
+.mono{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+
+.app{position:relative;height:100%;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+
+/* contact bar */
+.cbar{position:relative;z-index:6;display:flex;justify-content:flex-end;gap:6px 22px;flex-wrap:wrap;padding:7px var(--gr) 7px var(--gl);background:rgba(5,6,8,.85);border-bottom:1px solid var(--line);font-size:.82rem}
+.cbar .ci{display:flex;align-items:center;gap:8px;min-width:0}
+.cbar .lab{color:var(--tungsten)}
+.cbar .v{user-select:all;overflow-wrap:anywhere}
+.cbar button{background:none;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:.72rem;color:var(--dim);cursor:pointer}
+.cbar button:hover{color:var(--tungsten);border-color:var(--tungsten)}
+
+/* top bar */
+.top{position:relative;z-index:5;display:flex;align-items:center;gap:24px;padding:16px var(--gr) 14px var(--gl);background:linear-gradient(180deg,rgba(13,15,19,.92),rgba(13,15,19,0))}
+.logo{flex:none;background:none;border:0;padding:0;cursor:pointer;font-family:var(--f-kr-display);font-size:1.3rem;letter-spacing:.02em;display:flex;align-items:baseline;gap:8px}
+.logo small{font-family:var(--f-en-display);font-weight:800;font-size:.95rem;letter-spacing:.14em;color:var(--tungsten);order:-1}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto;min-width:0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;background:transparent;border:0;padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--tungsten);font-weight:700;font-size:.94rem;position:relative;transition:color .25s,background .25s}
+.tab:hover{background:rgba(240,181,74,.14)}
+.tab[aria-selected="true"]{color:var(--ink);background:var(--tungsten);font-weight:700}
+.tab sup{font-family:var(--f-mono);font-size:.62rem;margin-left:3px;opacity:.7}
+
+/* stage */
+.stage{position:absolute;inset:0;z-index:0;overflow:hidden;background:#050607}
+.layer{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+.layer.on{opacity:1}
+.layer .bg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(36px) brightness(.45) saturate(1.1)}
+.layer .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 7s cubic-bezier(.2,.6,.2,1)}
+.layer.on .fg{transform:scale(1)}
+.layer .fg.fit{object-fit:contain;object-position:68% 50%}
+.layer .fg.whole{object-fit:cover;object-position:42% 30%;transform:scale(1.03)}
+.layer.on .fg.whole{transform:scale(1)}
+.shade{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(90deg,rgba(9,10,13,.94) 0%,rgba(9,10,13,.72) 34%,rgba(9,10,13,0) 62%),
+  linear-gradient(0deg,rgba(9,10,13,.85) 0%,rgba(9,10,13,0) 30%)}
+
+/* content */
+.content{position:relative;z-index:2;min-height:0;display:grid;grid-template-columns:minmax(0,560px) 1fr minmax(0,240px);gap:24px;padding:0 var(--gr) 28px var(--gl);align-items:end}
+.copy{min-width:0;display:grid;gap:14px;align-self:end}
+.copy > *{transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.copy.out > *{opacity:0;transform:translateY(18px)}
+.copy > *:nth-child(2){transition-delay:.05s}.copy > *:nth-child(3){transition-delay:.1s}.copy > *:nth-child(4){transition-delay:.15s}.copy > *:nth-child(5){transition-delay:.2s}
+.eyebrow{color:var(--tungsten);display:flex;gap:12px;flex-wrap:wrap}
+.copy h2{font-family:var(--f-kr-display);font-weight:400;font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.05;margin:0;text-wrap:balance}
+.hl{display:flex;flex-wrap:wrap;gap:8px}
+.hl span{background:rgba(240,181,74,.16);color:var(--tungsten);padding:4px 11px;border-radius:4px;font-weight:700;font-size:.88rem}
+.desc{margin:0;display:grid;gap:10px;max-height:28vh;overflow-y:auto;padding-right:8px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.desc div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px}
+.desc dt{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;color:var(--dim);padding-top:3px}
+.desc dd{margin:0;font-size:.95rem;color:var(--paper)}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.playbtn{display:inline-flex;align-items:center;gap:10px;background:var(--tungsten);color:var(--ink);border:0;font-weight:700;padding:12px 22px;border-radius:999px;cursor:pointer;transition:transform .2s}
+.playbtn:hover{transform:translateY(-2px)}
+.playbtn svg{width:12px;height:12px;fill:currentColor}
+.novideo{color:var(--dim);font-size:.9rem}
+
+/* big play target on the image */
+.hit{align-self:stretch;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;min-width:0}
+.hit[disabled]{cursor:default}
+.hit .ring{width:92px;height:92px;border-radius:50%;border:1px solid rgba(236,230,218,.5);background:rgba(13,15,19,.35);backdrop-filter:blur(6px);display:grid;place-items:center;opacity:0;transform:scale(.85);transition:all .35s}
+.hit:hover .ring,.hit:focus-visible .ring{opacity:1;transform:scale(1)}
+.hit .ring svg{width:22px;height:22px;fill:var(--paper);margin-left:4px}
+.hit[disabled] .ring{display:none}
+
+/* project index */
+.index{list-style:none;margin:0 56px 0 0;padding:0;display:grid;gap:2px;align-self:end;min-width:0}
+.index button{width:100%;text-align:left;background:none;border:0;padding:7px 0 7px 16px;cursor:pointer;color:var(--dim);font-size:.86rem;line-height:1.35;border-left:1px solid var(--line);transition:all .3s}
+.index button:hover{color:var(--paper)}
+.index button[aria-current="true"]{color:var(--paper);border-left:2px solid var(--tungsten);padding-left:15px;font-weight:700}
+
+/* progress */
+.foot{position:absolute;z-index:3;left:0;right:0;bottom:0;height:3px;background:rgba(236,230,218,.08)}
+.foot i{display:block;height:100%;background:var(--tungsten);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.hint{position:absolute;z-index:3;right:var(--gr);top:50%;transform:translateY(-50%);display:grid;gap:10px;justify-items:center;color:var(--dim)}
+.hint .count{font-family:var(--f-en-display);font-weight:800;font-size:1.5rem;color:var(--paper);font-variant-numeric:tabular-nums;line-height:1}
+.hint .count small{font-size:.6em;color:var(--dim)}
+.hint button{background:none;border:1px solid var(--line);width:34px;height:34px;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:var(--paper)}
+.hint button:hover{border-color:var(--tungsten);color:var(--tungsten)}
+.hint button svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2}
+
+/* intro */
+.introwrap h1{font-family:var(--f-kr-display);font-weight:400;font-size:clamp(3.6rem,11vw,9rem);line-height:.92;margin:0}
+.introwrap h1 em{display:block;font-style:normal;font-family:var(--f-en-display);font-weight:800;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1.5px var(--paper);font-size:.82em}
+.roles{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0;padding:0;list-style:none}
+.roles li{border:1px solid rgba(236,230,218,.25);padding:4px 12px;border-radius:999px;font-size:.86rem;background:rgba(13,15,19,.35)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-top:1px solid var(--line);padding-top:14px}
+.stats b{display:block;font-family:var(--f-en-display);font-weight:800;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1;color:var(--tungsten);font-variant-numeric:tabular-nums}
+.stats b small{font-family:var(--f-body);font-size:.42em;color:var(--paper);margin-left:2px}
+.stats span{display:block;font-size:.76rem;color:var(--dim);margin-top:6px;line-height:1.35}
+.scrollcue{display:inline-flex;align-items:center;gap:10px;color:var(--dim)}
+.scrollcue::before{content:"";width:18px;height:28px;border:1.5px solid var(--dim);border-radius:10px;background:radial-gradient(circle at 50% 30%,var(--tungsten) 2.5px,transparent 3px);animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{50%{background-position:0 7px}}
+
+/* intro + profile (scrolls inside, then the wheel moves on to the work) */
+.introwrap{position:relative;z-index:2;height:100%;min-height:0;overflow-y:auto;padding:0 var(--gr) 0 var(--gl);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.introwrap .lead{min-height:100%;display:grid;align-content:end;padding-bottom:28px;max-width:640px}
+.profile{max-width:640px;display:grid;gap:44px;padding-block:24px 72px;transition:opacity .6s}
+.profile.out{opacity:0}
+.profile h3{font-family:var(--f-en-display);font-weight:800;font-size:2.4rem;line-height:1;margin:0 0 12px;text-transform:uppercase;display:flex;align-items:baseline;gap:12px}
+.profile h3 small{font-family:var(--f-body);font-size:.9rem;font-weight:500;color:var(--dim);letter-spacing:0;text-transform:none}
+.jobs,.aw,.etc{list-style:none;margin:0;padding:0}
+.jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.jobs b{font-size:1.1rem}
+.jobs .r{color:var(--dim);font-size:.92rem}
+.jobs .w{grid-row:1/3;grid-column:2;align-self:center;font-family:var(--f-mono);font-size:.76rem;color:var(--dim);font-variant-numeric:tabular-nums;text-align:right}
+.etc{color:var(--dim);font-size:.88rem;display:grid;gap:5px;margin-top:16px}
+.edu{font-size:.9rem;color:var(--dim);margin:16px 0 0}
+.edu b{color:var(--paper);font-weight:500}
+.aw li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.93rem;line-height:1.5}
+.aw .y{font-family:var(--f-en-display);font-weight:800;color:var(--tungsten);font-size:1.25rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.aw b{display:block;font-weight:700}
+.aw span span{display:block;color:var(--dim)}
+
+/* video player */
+.player{position:fixed;inset:0;z-index:20;background:rgba(4,5,7,.94);display:grid;place-items:center;padding:calc(env(safe-area-inset-top,0px) + 56px) var(--gr) calc(env(safe-area-inset-bottom,0px) + 24px) var(--gl);opacity:0;transition:opacity .35s}
+.player.show{opacity:1}
+.frame{position:relative;width:min(1200px,100%,calc((100dvh - 140px) * 16 / 9));aspect-ratio:16/9;max-width:100%;background:#000;border-radius:6px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.frame.vert{width:min(420px,100%,calc((100dvh - 140px) * 9 / 16));aspect-ratio:9/16}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.p-title{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);left:var(--gl);right:80px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:var(--gr);width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:1.1rem}
+.blocked{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;background:var(--panel)}
+.blocked p{margin:0;max-width:34ch;color:var(--dim);font-size:.92rem}
+.blocked a{color:var(--tungsten)}
+
+@media (max-width:980px){
+  .content{grid-template-columns:minmax(0,1fr) minmax(0,.6fr)}
+  .index{display:none}
+}
+@media (max-width:640px){
+  .top{flex-wrap:wrap;gap:6px 12px;padding-bottom:6px}
+  .tabs{margin-left:0;width:100%}
+  .tab{padding:6px 12px;font-size:.86rem}
+  .content{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding-bottom:22px}
+  .hit{grid-row:1}
+  .copy{grid-row:2}
+  .layer .fg.fit{object-position:50% 30%}
+  .shade{background:linear-gradient(0deg,rgba(9,10,13,.96) 0%,rgba(9,10,13,.8) 42%,rgba(9,10,13,0) 75%)}
+  .desc{max-height:20vh}
+  .desc div{grid-template-columns:minmax(0,1fr);gap:0}
+  .hint{top:auto;bottom:28px;transform:none}
+  .hint button{display:none}
+  .stats{gap:10px}
+  .cbar{justify-content:flex-start;font-size:.76rem}
+  .jobs li{grid-template-columns:minmax(0,1fr)}
+  .jobs .w{grid-row:auto;grid-column:auto;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
+}
+</style>
+
+<div class="app" id="app">
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="layer"><img class="bg" alt=""><img class="fg" alt=""></div>
+    <div class="layer"><img class="bg" alt=""><img class="fg" alt=""></div>
+    <div class="shade"></div>
+  </div>
+
+  <div class="cbar">
+    <div class="ci"><span class="lab mono">Mail</span><span class="v" id="v-mail">scene.hoo@gmail.com</span><button type="button" data-copy="v-mail">복사</button></div>
+    <div class="ci"><span class="lab mono">Phone</span><span class="v" id="v-tel">010-6824-6324</span><button type="button" data-copy="v-tel">복사</button></div>
+  </div>
+
+  <header class="top">
+    <button class="logo" type="button" id="logo" aria-label="처음으로"><small>CREATOR</small>신후승</button>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="카테고리"></nav>
+  </header>
+
+  <main id="main" style="position:relative;min-height:0;display:grid;grid-template-rows:minmax(0,1fr)"></main>
+
+  <div class="hint" id="hint">
+    <button type="button" id="prev" aria-label="이전"><svg viewBox="0 0 12 12"><path d="M2 8l4-4 4 4"/></svg></button>
+    <div class="count" id="count"></div>
+    <button type="button" id="next" aria-label="다음"><svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg></button>
+  </div>
+  <div class="foot"><i id="bar"></i></div>
+</div>
+
+<div class="player" id="player" hidden role="dialog" aria-modal="true" aria-labelledby="p-title">
+  <div class="p-title" id="p-title"></div>
+  <button class="p-close" type="button" id="p-close" aria-label="영상 닫기">✕</button>
+  <div class="frame" id="frame"></div>
+</div>
+
+<script>
+const P = [
+  {cat:'AI', title:'CJ 숏폼 공모전 출품작', year:'2026', role:'AI 숏폼',
+   hl:['CJ 전 계열사 공모전 본선 진출','심사 중'], imgs:['hd-cj-chopper2','hd-cj-06','hd-cj-05','hd-cj-12'], link:'https://youtu.be/pY4wfLQsUYs',
+   desc:[['개요','본선 진출 확정 후 심사 진행 중']]},
+  {cat:'AI', title:'존박 맥도날드 패러디', role:'AI 숏폼',
+   hl:['업로드 2일 만에 150만 뷰'], imgs:[44,45], link:'https://youtu.be/kFA1laRe10M',
+   desc:[['성과','영상 업로드 2일 만에 150만 뷰 기록']]},
+  {cat:'AI', title:'LG 메가 페스타', role:'기획 · 연출 · 제작',
+   hl:['CJ온스타일 LG 위크'], imgs:[3], link:'https://youtube.com/shorts/MyTEQ0OvCKw',
+   desc:[['목적','CJ온스타일 LG 위크 홍보영상']]},
+  {cat:'AI', title:'계절가전 레인져스', role:'기획 · 연출 · 제작',
+   hl:['CJ온스타일 선풍기 묶음 프로모션'], imgs:[1], link:'https://youtube.com/shorts/p_VkffOq6kI',
+   desc:[['목적','CJ온스타일 선풍기 묶음 홍보영상']]},
+  {cat:'AI', title:'만신', year:'2026', role:'기획 · 연출 · 제작 (개인 AI 단편영화)',
+   hl:['제주AI국제필름페스티벌 입상','대한민국 AI 콘텐츠 페스티벌 수상 선정'], imgs:['hd-sh-10','hd-mx-04','hd-mx-07','hd-sh-03'], link:'https://youtu.be/moSsRu4P0Ug',
+   desc:[['수상','2026 제주AI국제필름페스티벌 일반세션 입상 (101개국 참여, 1,185편 접수, 23편 선정)'],['수상','초록뱀미디어 주최 2026 대한민국 AI 콘텐츠 페스티벌 미드폼 부문 수상 선정. 저작권 양도 조건에 따라 수상 포기']]},
+
+  {cat:'라이브커머스', title:'Z플립5 론칭 쇼케이스 ‘Z-CON’', role:'연출',
+   hl:['1시간 13.6억 판매','원플랫폼 수상'], imgs:['hd-zf5-07','hd-zf5-06','hd-zf5-03'], link:'https://www.youtube.com/watch?v=rMnCeovxvBQ',
+   desc:[['핵심 테마','커진 대형 외부 액정에 기반한 ‘확장(Expansion)’'],['기획 방향','단순 기능 전시에서 벗어나 브랜드 철학을 담은 장르 통합형 서사로 구성'],['구현 방법','김민수(개그), 불레따리(댄스), 신윤정 외 5인(뮤지컬), 김경진(쇼호스트) 등 분야별 전문가를 섭외해 다채로운 출연진과 코너를 ‘확장’의 내러티브로 유기적으로 설계']]},
+  {cat:'라이브커머스', title:'Z플립4 론칭 쇼케이스 ‘Z-CON’', role:'연출',
+   hl:['1시간 10억 판매'], imgs:['hd-zf4-07','hd-zf4-03','hd-zf4-12'], link:'https://www.youtube.com/watch?v=VJMqoh8jBkI',
+   desc:[['핵심 테마','나를 표현하는 새로운 방식'],['기획 방향','MZ세대를 겨냥해 당시 화제의 출연진을 섭외하고 Z-CON 콘서트로 진행'],['출연진','콘서트 사회 EBS 캐릭터 부엉철(개그맨 이재율), 릴보이, 하리무, 미란이'],['구현 방법','삼성을 상징하는 블루와 온스타일을 상징하는 퍼플을 시각적 매개로 활용해 브랜드 아이덴티티와 라이브 퍼포먼스를 통합']]},
+  {cat:'라이브커머스', title:'로보락 S10 MaxV Ultra 론칭 쇼케이스', year:'2026.02', role:'연출',
+   hl:['1시간 22억 판매','캠페인 기간 취급고 90억'], imgs:[12,13,14], link:null,
+   desc:[['핵심 테마','로보락 최신 상품 최초 론칭 성공률과 화제성 강조'],['기획 방향','TV & MLC 통합 캠페인'],['출연진','김창옥, 가전주부, 주연테크, 심용수 등 인플루언서를 섭외해 다양한 채널에서 방송'],['구현 방법','AI로 로보락 테마곡을 제작해 마케팅 전반에 활용. 동계올림픽 시의성을 살려 새 기능을 올림픽 중계 형식으로 시연: 먹방(흡입력), 림보(LDS 센서로 낮은 틈 통과), 컬링(물걸레질 후 도크 복귀), 높이뛰기(2중 문턱 넘기)']]},
+
+  {cat:'브랜디드', title:'올레tv 클라우드 DVD 명장면 컴필레이션', role:'대본 · 연출 · 편집',
+   hl:['전년 대비 판매량 2배 이상'], imgs:[15,17,18,16], link:'https://www.youtube.com/watch?v=1-Q0FuCUVk4',
+   desc:[['목적','olleh tv 클라우드 DVD 2주년 기념 컴필레이션'],['기획 의도','영화를 평생 소장하는 프로모션이라는 점에서, 영화 〈시네마 천국〉 토토의 일생을 유년·청년·노년으로 나눠 ‘연령별로 추억하는 영화를 소장할 수 있다’는 메시지를 전하고자 함']]},
+  {cat:'브랜디드', title:'미식대학 브랜드 캠페인 ‘동상이몽’ 편', role:'기획 · 연출 · 편집',
+   hl:['신규 식품 PGM 오프닝'], imgs:['hd-misik-smile','hd-misik-05','hd-misik-02','hd-misik-03'], link:'https://www.youtube.com/watch?v=xOL04VcCoow',
+   desc:[['목적','CJ온스타일 식품 PGM 〈미식대학〉 론칭 홍보영상'],['핵심 메시지','사랑보다 강렬한 유혹, 맛과 가격의 ‘미식대학’'],['타깃','트렌디한 감성과 유머 코드를 즐기는 3040 세대'],['기획 의도','애절한 로맨스 무드로 초기 몰입을 유도하고, 남자의 애틋한 시선과 달리 여자의 시선은 뒤편의 미식대학 포스터를 향하는 반전 유머를 설계함. 시선의 엇갈림으로 클리셰를 비틀어 브랜드 메시지를 위트 있게 각인시킴']]},
+  {cat:'브랜디드', title:'2023 컴온쇼핑패스', year:'2023', role:'대본 · 연출 · 편집',
+   hl:['방송 1시간 전체 매진'], imgs:['hd-comon-07','hd-comon-04','hd-comon-08'], link:'https://www.youtube.com/shorts/1jY5XglcOn4',
+   desc:[['목적','CJ온스타일이 매년 진행하는 컴온쇼핑패스 홍보영상'],['출연','노수진(쇼호스트), 권기완(쇼호스트)'],['기획 의도','5,000원으로 최대 31,000원의 혜택을 받는 방송 프로모션을, 직장인의 애환을 담은 짧은 드라마로 엮어 공감대를 형성함']]},
+  {cat:'브랜디드', title:'2018 한국퀴어영화제 공식 트레일러', year:'2018', role:'연출 · 편집',
+   hl:['“오래 기다렸어?”'], imgs:['hd-queer-face1','hd-queer-face2','hd-queer-12'], link:'https://youtu.be/WMidtbHCCVI',
+   desc:[['출연','방효린, 심태은'],['기획 의도','진심으로 좋아하는 누군가를 만나러 가는 길과, 진심으로 보고 싶은 영화제를 기다리는 마음이 다르지 않다고 생각해 만든 트레일러']]},
+
+  {cat:'영화·드라마', title:'완벽한 허니문', year:'2026', role:'시나리오 · 연출 · 편집 (단편영화)',
+   hl:['충주영화제 장려상','조치원필름로맨스 공식초청'], imgs:['hd-honey-g','hd-honey-03','hd-honey-08','hd-honey-11'], link:'https://youtu.be/-qcmLlN_On4',
+   desc:[['로그라인','신혼여행을 가기 위해 낯선 모텔에 들른 커플. 아내의 와이파이가 자동으로 연결된 것을 보고 둘은 파국으로 치닫는다.'],['기획 의도','“완벽한 사랑은 없다. 완벽한 사랑을 꿈꾸는 인간만 있을 뿐이다.” 결혼이라는 문턱을 넘은 두 사람이 작은 의심의 씨앗 하나로 하루 만에 균열을 겪는 과정을 블랙코미디로 풀어낸 작품']]},
+  {cat:'영화·드라마', title:'탐정왕 콜록홈즈', year:'2018', role:'기획 · 연출 · 편집 (어린이 웹드라마)',
+   hl:['투니버스 · 재능TV 방영','서울웹페스트 5개 부문 노미네이트'], imgs:['hd-colock-lupin','hd-colock-02','hd-colock-05'], link:'https://www.youtube.com/watch?v=jrmoZVwFnuI&list=PLC0S_r_ctjf-VgeQSrClj0aFcpEvNDoZh',
+   desc:[['로그라인','다이노 아일랜드에 사는 탐정왕 콜록홈즈. 다이노코어 화석 6개를 모으면 소원을 이룰 수 있다는 말을 듣고, 피자 100판을 먹기 위해 여행을 떠난다.'],['기획 의도','보유한 애니메이션 IP를 2차 창작해 타깃 연령 폭을 넓히고 유튜브 채널 유입을 늘리는 것이 목적'],['유통','투니버스, 재능TV 방영. 티빙 등 OTT 서비스 중']]},
+
+  {cat:'프로그램', title:'MUSIC ON AIR', role:'인터뷰어 · 편집',
+   hl:['컴백 아티스트 인터뷰'], imgs:['hd-moa-06','hd-moa-03','hd-moa-09'], link:'https://youtu.be/6kjVBNCho1s',
+   desc:[['신규 앨범 화제성','컴백 아티스트의 신곡과 뮤직비디오를 집중 조명해 음원 스트리밍과 관심도를 단기간에 끌어올림'],['아티스트 브랜딩','음악 노출을 넘어 인터뷰로 아티스트의 서사를 전달해 팬덤 결집과 대중적 인지도 확장에 기여함']]},
+  {cat:'프로그램', title:'영화 읽어주는 그녀', role:'연출 · 촬영 · 편집',
+   hl:['평론가 윤성은 × 보이는 라디오'], imgs:['hd-movie-05','hd-movie-01','hd-movie-11'], link:'https://youtu.be/r0Mtj-ocTB4',
+   desc:[['포맷','평론가 윤성은의 식견을 ‘보이는 라디오’ 포맷에 담아 영화의 숨은 가치를 편안하고 밀도 있게 전달'],['연출','DJ의 이야기를 듣듯 미장센과 연출 의도를 이해할 수 있도록 청각적 스토리텔링과 시각 자료를 결합'],['효과','소장하고 싶은 영화의 매력을 입체적으로 분석해 시청을 넘어 작품을 소유하고 싶게 만드는 동기를 부여']]},
+];
+
+const S = [{type:'intro', cat:null, imgs:['hd-sh-10',44,'hd-cj-chopper2','hd-misik-smile','hd-honey-03','hd-mx-04']}, ...P.map(p => ({type:'work', ...p}))];
+const CATS = [...new Set(P.map(p => p.cat))];
+// this frame's face sits on the left, under the text shade: slide the picture right instead of mirroring it
+const FOCUS = {};
+const WHOLE = new Set(['hd-cj-chopper2']);
+const src = n => typeof n === 'number' ? 'img/image' + n + '.jpg' : 'img/' + n + '.jpg';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const playSvg = '<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>';
+
+const $ = id => document.getElementById(id);
+const main = $('main'), tabsEl = $('tabs'), layers = [...document.querySelectorAll('.layer')];
+let cur = -1, layerIdx = 0, stillTimer = null, stillK = 0;
+
+// tabs
+tabsEl.innerHTML = CATS.map(c => {
+  const n = P.filter(p => p.cat === c).length;
+  return `<button class="tab" type="button" role="tab" data-cat="${c}" aria-selected="false">${c}${n ? `<sup>${n}</sup>` : ''}</button>`;
+}).join('');
+tabsEl.addEventListener('click', e => {
+  const b = e.target.closest('.tab'); if (!b) return;
+  go(S.findIndex(s => s.cat === b.dataset.cat));
+});
+$('logo').onclick = () => go(0);
+
+// image stage: crossfade between two layers
+function showImage(n) {
+  layerIdx = 1 - layerIdx;
+  const L = layers[layerIdx], fg = L.querySelector('.fg'), bg = L.querySelector('.bg');
+  const done = () => {
+    // portrait or small source images sit at their own size over a blurred fill instead of being stretched
+    fg.classList.toggle('fit', fg.naturalWidth / fg.naturalHeight < 1.3 || fg.naturalWidth < 1000);
+    // frames that must show the whole shot: no crop, no zoom
+    fg.classList.toggle('whole', WHOLE.has(n));
+    L.classList.remove('on'); void L.offsetWidth;
+    L.classList.add('on');
+    layers[1 - layerIdx].classList.remove('on');
+  };
+  // subject placement: keep faces clear of the text panel on the left
+  const fo = FOCUS[n] || {};
+  fg.style.objectPosition = fo.pos || '';
+  fg.style.left = fo.shift || '';
+  bg.src = src(n);
+  fg.onload = done; fg.src = src(n);
+  if (fg.complete && fg.naturalWidth) { fg.onload = null; done(); }
+}
+function cycleStills(imgs) {
+  clearInterval(stillTimer); stillK = 0;
+  showImage(imgs[0]);
+  if (imgs.length > 1) stillTimer = setInterval(() => { stillK = (stillK + 1) % imgs.length; showImage(imgs[stillK]); }, 3800);
+}
+// preload
+S.forEach(s => s.imgs.forEach(n => { const i = new Image(); i.src = src(n); }));
+
+function workHTML(s) {
+  const siblings = P.filter(p => p.cat === s.cat);
+  return `
+  <div class="content">
+    <div class="copy out">
+      <div class="eyebrow mono"><span>${esc(s.cat)}${s.year ? ' · ' + esc(s.year) : ''}</span><span style="color:var(--dim)">${esc(s.role)}</span></div>
+      <h2>${esc(s.title)}</h2>
+      <div class="hl">${s.hl.map(h => `<span>${esc(h)}</span>`).join('')}</div>
+      <dl class="desc scrollable">${s.desc.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      <div class="actions">${s.link
+        ? `<button class="playbtn" type="button" data-play>${playSvg} 영상 재생</button>`
+        : `<span class="novideo">공개 영상이 없는 프로젝트</span>`}</div>
+    </div>
+    <button class="hit" type="button" ${s.link ? 'data-play aria-label="영상 재생"' : 'disabled aria-hidden="true" tabindex="-1"'}><span class="ring">${playSvg}</span></button>
+    <ol class="index">${siblings.map(p => `<li><button type="button" data-go="${S.indexOf(S.find(x => x.title === p.title))}" ${p === P.find(x => x.title === s.title) ? 'aria-current="true"' : ''}>${esc(p.title)}</button></li>`).join('')}</ol>
+  </div>`;
+}
+function introHTML() {
+  return `
+  <div class="introwrap scrollable">
+    <div class="lead"><div class="copy out">
+      <div class="eyebrow mono"><span>Portfolio 2026</span><span style="color:var(--dim)">기획 · 연출 · 편집</span></div>
+      <h1><em>CREATOR</em>신후승</h1>
+      <ul class="roles"><li>압도적 기획력</li><li>AI 활용 탁월</li><li>라이브커머스 연출</li><li>브랜디드 콘텐츠</li><li>단편영화 연출</li></ul>
+      <div class="stats">
+        <div><b>22<small>억</small></b><span>로보락 쇼케이스 1시간 판매</span></div>
+        <div><b>13.6<small>억</small></b><span>Z플립5 Z-CON 1시간 판매</span></div>
+        <div><b>150<small>만뷰</small></b><span>맥도날드 패러디 업로드 2일 만의 성과</span></div>
+      </div>
+      <span class="scrollcue mono">아래로 내리면 경력 · 수상 · 작업이 이어짐</span>
+    </div></div>
+    <div class="profile out">
+      <div>
+        <h3>Career<small>경력</small></h3>
+        <ul class="jobs">
+          <li><b>CJ ENM 커머스부문</b><span class="r">모바일라이브 제작PD</span><span class="w">2019.01 — 현재</span></li>
+          <li><b>TUBAn 글로벌사업본부 MCN팀</b><span class="r">제작PD</span><span class="w">2016.09 — 2018.12</span></li>
+          <li><b>모카플러스 연출팀</b><span class="r">제작PD</span><span class="w">2015.10 — 2016.06</span></li>
+        </ul>
+        <ul class="etc">
+          <li>해태제과 타코야끼볼 광고 연출 (2016)</li>
+          <li>(가수) 세자전거 〈여자의 마음〉 티저광고 연출 (2016)</li>
+          <li>포스코인터내셔널 핵심 글로벌스텝 컨퍼런스 제작 (2015 · 2016 · 2017)</li>
+          <li>뮤직비디오 및 단편영화 콘티 작업 다수 (2014)</li>
+          <li>시각장애인 점안인 (2013) · 단청 시공 (2011 — 2013)</li>
+          <li>어린이 미술 &amp; 고3 입시미술 강사 (2006 — 2010)</li>
+        </ul>
+        <p class="edu"><b>서울과학기술대학교 조형예술학과</b> 졸업 (2006.03 — 2016.08)</p>
+      </div>
+      <div>
+        <h3>Awards<small>수상 이력</small></h3>
+        <ul class="aw">
+          <li><span class="y">2026</span><span><b>CJ 국내외 전 계열사 대상 숏폼 공모전 본선 진출</b><span>2026년 11월 27일 현재 심사 중</span></span></li>
+          <li><span class="y">2026</span><span><b>AI 단편영화 〈만신〉 연출</b><span>2026 제주AI국제필름페스티벌 일반세션 입상 (101개국 참여, 1,185편 접수, 23편 선정)</span><span>초록뱀미디어 주최 2026 대한민국 AI 콘텐츠 페스티벌 미드폼 부문 수상 선정 (저작권 양도 조건에 따른 수상 포기)</span></span></li>
+          <li><span class="y">2026</span><span><b>단편영화 〈완벽한 허니문〉 연출</b><span>충주영화제 장려상 · 조치원필름로맨스 공식초청</span></span></li>
+          <li><span class="y">2023</span><span><b>펩시 X 치킨마루 숏폼 공모전 최우수상</b></span></li>
+          <li><span class="y">2018</span><span><b>어린이 웹드라마 〈탐정왕 콜록홈즈〉 제작 및 연출</b><span>투니버스 · 재능TV 방영 · 서울웹페스트 5개 부문 노미네이트</span></span></li>
+          <li><span class="y">2017</span><span><b>단편영화 〈HELLO〉 연출</b><span>한국퀴어영화제 관객심사단상 (만장일치) · 부천판타스틱영화제 · 서울독립영화제 공식초청</span></span></li>
+          <li><span class="y">2016</span><span><b>세계일보 주최 UCC 공모전 최우수상</b></span></li>
+          <li><span class="y">2015</span><span><b>페리카나 주최 UCC 공모전 페리카나상</b></span></li>
+        </ul>
+      </div>
+      <span class="scrollcue mono">계속 내리면 작업 시작</span>
+    </div>
+  </div>`;
+}
+
+function go(i) {
+  i = Math.max(0, Math.min(S.length - 1, i));
+  if (i === cur) return;
+  cur = i;
+  const s = S[i];
+  main.innerHTML = s.type === 'intro' ? introHTML() : workHTML(s);
+  main.querySelectorAll('.scrollable').forEach(el => el.addEventListener('scroll', () => { lastInner = performance.now(); }, {passive:true}));
+  requestAnimationFrame(() => requestAnimationFrame(() => main.querySelectorAll('.out').forEach(el => el.classList.remove('out'))));
+  cycleStills(s.imgs);
+  tabsEl.querySelectorAll('.tab').forEach(t => {
+    const on = t.dataset.cat === s.cat;
+    t.setAttribute('aria-selected', on);
+    if (on) t.scrollIntoView({block:'nearest', inline:'nearest'});
+  });
+  const pad = n => String(n).padStart(2, '0');
+  $('count').innerHTML = `${pad(i + 1)}<small> / ${pad(S.length)}</small>`;
+  $('bar').style.width = ((i + 1) / S.length * 100) + '%';
+  $('prev').disabled = i === 0; $('next').disabled = i === S.length - 1;
+}
+main.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) return go(+g.dataset.go);
+  if (e.target.closest('[data-play]')) return openPlayer(S[cur]);
+});
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-copy]');
+  if (c) {
+    const el = $(c.dataset.copy);
+    navigator.clipboard.writeText(el.textContent).then(() => { c.textContent = '복사됨'; setTimeout(() => c.textContent = '복사', 1600); })
+      .catch(() => { const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); c.textContent = '선택됨'; });
+  }
+});
+$('prev').onclick = () => go(cur - 1);
+$('next').onclick = () => go(cur + 1);
+
+// wheel: one step per gesture, ignoring trackpad inertia
+let lastWheel = 0, lastGo = 0, inGesture = false, acc = 0, lastInner = 0;
+function innerScrolls(target, dy) {
+  const el = target.closest && target.closest('.scrollable');
+  if (!el || el.scrollHeight <= el.clientHeight + 2) return false;
+  return dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 2 : el.scrollTop > 0;
+}
+addEventListener('wheel', e => {
+  if (!$('player').hidden) return;
+  if (innerScrolls(e.target, e.deltaY)) return;
+  e.preventDefault();
+  const now = performance.now(), gap = now - lastWheel; lastWheel = now;
+  if (now - lastGo < 650) return;
+  if (now - lastInner < 400) { inGesture = true; return; } // finished scrolling the profile: wait for a fresh wheel
+  if (inGesture && gap < 200) return;
+  inGesture = false;
+  acc += e.deltaY;
+  if (Math.abs(acc) >= 25) { go(cur + Math.sign(acc)); lastGo = now; inGesture = true; acc = 0; }
+}, {passive:false});
+// touch swipe
+let ty = null;
+addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, {passive:true});
+addEventListener('touchend', e => {
+  if (ty === null || !$('player').hidden) return;
+  const dy = ty - e.changedTouches[0].clientY; ty = null;
+  if (Math.abs(dy) < 50 || innerScrolls(e.target, dy)) return;
+  go(cur + Math.sign(dy));
+}, {passive:true});
+// keys
+addEventListener('keydown', e => {
+  if (!$('player').hidden) { if (e.key === 'Escape') closePlayer(); return; }
+  if (['ArrowDown','PageDown',' '].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  if (['ArrowUp','PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  if (e.key === 'Home') go(0);
+  if (e.key === 'End') go(S.length - 1);
+});
+
+// in-page video player
+function ytInfo(url) {
+  const u = new URL(url);
+  let id = u.searchParams.get('v');
+  if (!id) id = u.pathname.split('/').filter(Boolean).pop();
+  return {id, list: u.searchParams.get('list'), vert: u.pathname.includes('/shorts/')};
+}
+let lastFocus = null;
+function openPlayer(s) {
+  if (!s.link) return;
+  const {id, list, vert} = ytInfo(s.link);
+  const q = new URLSearchParams({autoplay:'1', rel:'0', playsinline:'1', modestbranding:'1'});
+  if (list) q.set('list', list);
+  const frame = $('frame');
+  frame.className = 'frame' + (vert ? ' vert' : '');
+  frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?${q}" title="${esc(s.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  frame.dataset.link = s.link;
+  $('p-title').textContent = s.title;
+  lastFocus = document.activeElement;
+  const pl = $('player'); pl.hidden = false;
+  requestAnimationFrame(() => pl.classList.add('show'));
+  $('p-close').focus();
+  clearInterval(stillTimer);
+}
+function closePlayer() {
+  const pl = $('player'); pl.classList.remove('show');
+  setTimeout(() => { pl.hidden = true; $('frame').innerHTML = ''; }, 250);
+  const s = S[cur]; if (s.imgs.length > 1) cycleStills(s.imgs);
+  lastFocus && lastFocus.focus && lastFocus.focus();
+}
+$('p-close').onclick = closePlayer;
+$('player').addEventListener('click', e => { if (e.target.id === 'player') closePlayer(); });
+// if the host blocks embedded frames, explain inside the player instead of failing silently
+document.addEventListener('securitypolicyviolation', e => {
+  if (!/youtube/.test(e.blockedURI || '')) return;
+  const frame = $('frame');
+  frame.innerHTML = `<div class="blocked"><p>이 미리보기 환경에서는 영상을 페이지 안에 넣을 수 없음. 포트폴리오를 웹에 올리면 여기서 바로 재생됨.</p><a href="${esc(frame.dataset.link || '#')}" target="_blank" rel="noopener">이번만 YouTube에서 보기</a></div>`;
+});
+
+go(0);
+</script>
+
+</html>
